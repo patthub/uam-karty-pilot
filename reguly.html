@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reguły opisu – karty katalogowe BU UAM</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a class="name" href="index.html">Karty katalogowe BU UAM: pilot</a><nav><a href="index.html">Raport</a><a href="reguly.html" aria-current=page>Reguły opisu</a></nav></header>
+<main class="doc"><h1>Reguły etykietowania kart UAM</h1>
+<p>Pola i ich znaczenie opisują instrukcje w <code>schema.json</code>. Poniżej rozstrzygnięcia przypadków spornych.
+Reguły są numerowane i tylko dopisywane; nowa reguła, która zmienia starszą, mówi to wprost.</p>
+<p>Reguły czekają na potwierdzenie przez BU UAM.</p>
+<h2>Reguły ogólne</h2>
+<ol>
+<li><strong>Przepisujemy wiernie</strong>: pisownia, nawiasy, ukośniki, skróty i diakrytyki jak na karcie. Niczego nie normalizujemy i nie rozwijamy.</li>
+<li><strong>Wyrazy przeniesione</strong> między wierszami łączymy w jeden (bez łącznika).</li>
+<li><strong>Znak rozdzielający po wartości</strong> (kropka lub przecinek na końcu, np. po roku albo formacie) pomijamy, chyba że należy do skrótu.</li>
+<li><strong>Nie ma na karcie → <code>null</code> albo <code>[]</code>.</strong> Nie zgadujemy i nie uzupełniamy z innej części karty ani z wiedzy własnej.</li>
+<li><strong>Pomijamy</strong>: ptaszki i luźne liczby ołówkiem, nadruki formularza (np. „Druk. UAM 124-II/62 - 50 000”), dziurę po perforacji, otwory na listwę w kartach kapsułkowych.</li>
+<li><strong>Nieczytelne</strong>: wpisujemy najlepszy odczyt, a pole z wątpliwością wymieniamy w komentarzu („Niepewne: …”). Zupełnie nieczytelny fragment oznaczamy <code>[?]</code>.</li>
+</ol>
+<h2>Reguły UAM</h2>
+<ol start="7">
+<li><strong>Karta dodatkowa</strong> (nazwisko z rolą /współaut./, [tłum.], /red./ nad „zob.”, pod spodem pełna kopia opisu) → <code>card_type</code> = <code>added_entry</code>; <code>heading</code> = nazwisko nad „zob.”, <code>main_heading</code> = hasło opisu; opis wypełniamy normalnie.</li>
+<li><strong>Karta odsyłaczowa</strong> bez własnego opisu („zob. …”, także z wyliczonymi dziełami 1) … 2) …) → <code>cross_reference</code>; wszystko po „zob.” w <code>see_reference</code>, numeracja i podziały jak na karcie (wiersze łączymy spacją).</li>
+<li><strong>Kilka sygnatur w górnej ramce</strong> → osobne wpisy w <code>shelfmarks</code>.</li>
+<li><strong>Dopisek ręczny do opisu maszynowego</strong> (np. kolejny tom „" 2.1969.s.175.”) → osobny wpis w <code>volumes</code>; <code>script</code> = <code>mixed</code>.</li>
+<li><strong>Dopisek inną ręką przy haśle</strong> (np. „Rʳ v. Bojernberg”) należy do <code>heading</code>.</li>
+<li><strong>Uzupełnienia w nawiasach kwadratowych</strong> („J[ohan] A[braham]”, „[1695]”) przepisujemy razem z nawiasami (reg. 1).</li>
+<li><strong>Karta czytelni</strong>: nadruk lub pieczęć „CZYTELNIA OGÓLNA”, „DO CZYTELNI” → <code>location</code> (to nie jest nadruk formularza z reg. 5).</li>
+<li><strong>Pieczątka „Wyszczególnienie dalszych tomów zob. katalog alfabetyczny”</strong> i inne pieczątki z treścią → <code>notes</code>.</li>
+<li><strong>Kod w prawym dolnym rogu</strong> (Ve IV, Mm XII, kl.48) → <code>classification</code>; <strong>liczby w lewym dolnym rogu</strong> (1931.284, 1911. 2033, W.23335) → <code>accession_numbers</code>. Tymczasowo, do odpowiedzi BU UAM.</li>
+<li><strong>Sygnatura z częścią</strong> („142078.II/T.5.”, „P 30350/R.1, Bd 9”) przepisujemy w całości jako jedną sygnaturę, łącznie z cyfrą rzymską formatu.</li>
+<li><strong>Wiersz zaczynający się od „=”</strong> pod opisem to seria → <code>series</code>, bez znaku „=”.</li>
+<li><strong>Dwa nazwiska w ramce hasła</strong> („Grimm Jakob, Grimm Wilhelm”) → oba w <code>heading</code>, jak na karcie.</li>
+<li><strong>Karta indeksu</strong> (hasło + odesłania do rękopisów, np. „721 IV / k.266-267”) → <code>card_type</code> = <code>index</code>, <code>heading_type</code> wg hasła; każdy wiersz odesłania to jeden element <code>index_entries</code>: <code>item</code> = numer z cyfrą rzymską („721 IV”), <code>locator</code> = karty/strony („k.266-267”). Znak „?” przy haśle przepisujemy.</li>
+<li><strong>Karty rękopisów i mikrofilmów</strong> (MF-…, „j.niem., łac.”, data w ramce): język → <code>language</code>, data → <code>date</code>, sygnatura „Dep.…” zespołu → <code>notes</code>; brak hasła osobowego → <code>heading</code> = null, chyba że w ramce hasła coś stoi.</li>
+<li><strong>Zaznaczony wyraz tytułu</strong> (podkreślony, rozstrzelony) nie zmienia zapisu: przepisujemy bez oznaczeń.</li>
+<li><strong>Skany w niskiej rozdzielczości</strong> (ok. 570×350 px): etykietujemy, co czytelne; w komentarzu „Niska rozdzielczość”, niepewne pola wymienione (reg. 6).</li>
+</ol>
+<h2>Reguły UAM po etykietowaniu całej próbki</h2>
+<p>Schemat v1 dodał <code>card_type</code> = <code>continuation</code> oraz pole <code>index_entries.description</code>.</p>
+<ol start="23">
+<li><strong>Kropka na końcu pola zostaje jak na karcie</strong>, bo nie da się jej odróżnić od kropki skrótu („S.”, „Aufl.”). Pomijamy tylko przecinek, średnik lub dwukropek oddzielający („Berlin :” → „Berlin”). Ma pierwszeństwo przed reg. 3. Ewaluacja i tak ignoruje końcową interpunkcję.</li>
+<li><strong>Karta kontynuacyjna lub karta zasobu</strong> (numer 2., 3. w rogu, bez własnego tytułu; tylko hasło, sygnatura i dalsze tomy lub roczniki) → <code>continuation</code>; tomy i roczniki → <code>volumes</code>, numer karty pomijamy (reg. 5).</li>
+<li><strong>Pozycja indeksu z opisem</strong> („3661 k. 92 medal m. Erewania …”) → <code>item</code> = numer, <code>locator</code> = karty, <code>description</code> = opis. Opis NIE idzie do <code>notes</code> ani do <code>locator</code>.</li>
+<li><strong>Odsyłacz z krótkim opisem</strong> (tytuł, rok, wydawca przed „zob.”) to nadal <code>cross_reference</code> (doprecyzowuje reg. 8); te elementy wpisujemy do <code>title</code>, <code>date</code> itd., a w <code>see_reference</code> tylko to, co stoi po „zob.”. Niemieckie „s.” (siehe) = „zob.”.</li>
+<li><strong>Karta z „zob.” i odesłaniem do rękopisu</strong> → <code>cross_reference</code>; odesłanie do rękopisu idzie też do <code>index_entries</code>.</li>
+<li><strong>Separator w sygnaturze przepisujemy jak na karcie</strong>: ukośnik „/”, pionowa kreska „|” albo dwukropek (reg. 1). Sygnatura przekreślona i zastąpiona nową → tylko nowa; cyfry w indeksie górnym zapisujemy znakami indeksu górnego („Or 6315⁸”).</li>
+<li><strong>Pieczątki i dopiski z treścią</strong> („HORIZON”, „zagub.”, „2 egz.”, „nie udostępnia się”, pieczątka własnościowa biblioteki) → <code>notes</code>; „Na miejscu” → <code>location</code> (jak reg. 13).</li>
+<li><strong>Tytuł ujednolicony lub tłumaczenie tytułu w nawiasach kwadratowych</strong> („[Dzieła]”, „[po pols.]”, niemieckie tłumaczenie tytułu polskiego) → <code>notes</code>.</li>
+<li><strong>Druk z bibliografii wklejony na kartę</strong> (pasek z „Przewodnika Bibliograficznego”): UKD → <code>classification</code> (jeśli na karcie nie ma kodu w prawym dolnym rogu), drukarnia, nakład „Egz. N” i numer bibliografii → <code>notes</code>; <code>script</code> = <code>mixed</code>, gdy coś dopisano ręcznie.</li>
+</ol>
+<h2>Reguły UAM po ewaluacji v0-r32</h2>
+<ol start="32">
+<li><strong>Seria bez zewnętrznego nawiasu</strong>: „(Bios. Bd 2.)” → „Bios. Bd 2.”. Nawiasy wewnątrz nazwy serii zostają. Ma pierwszeństwo przed reg. 1.</li>
+<li><strong>„gesammelt von …”, „gesammelt durch …”</strong> i podobne określenia osoby zbierającej lub opracowującej → <code>responsibility</code>, nie <code>title</code>. Dopełniacz bez takiego określenia („Hausmärchen der Brüder Grimm”) zostaje w <code>title</code>.</li>
+<li><strong>Dopisek ery przy roczniku</strong> („/era mas./”, „[era mas.]”) i zastępujący go znak powtórzenia → <code>volumes.details</code>; w <code>designation</code> zostaje sam numer („5889”).</li>
+</ol></main>
+</body></html>

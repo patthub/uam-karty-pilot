@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8"><title>Skan karty</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/universalviewer@4.4.4/dist/uv.css">
+<style>html, body, #uv { margin: 0; width: 100%; height: 100%; background: #1e1e1e; } body { overflow: auto; } #uv img { width: 100%; }</style>
+<div id="uv" class="uv"></div>
+<script src="https://cdn.jsdelivr.net/npm/universalviewer@4.4.4/dist/umd/UV.js"></script>
+<script>
+const box = document.getElementById('uv'), base = fn => new URL('iiif/' + encodeURIComponent(fn), location.href).href;  // relative: also works in the static site
+let uv;
+function showCard(fn) {
+  if (!window.UV) {
+    box.replaceChildren(Object.assign(new Image(), {src: base(fn) + '/full/max/0/default.jpg', alt: 'skan karty katalogowej'}));
+  } else if (uv) {
+    uv.set({iiifManifestId: base(fn) + '/manifest.json'});
+  } else {
+    uv = UV.init('uv', {iiifManifestId: base(fn) + '/manifest.json', embedded: true, locales: [{name: 'pl-PL'}]});
+    uv.on('configure', ({cb}) => cb({options: {headerPanelEnabled: false, leftPanelEnabled: false, rightPanelEnabled: false}}));
+  }
+}
+showCard(new URLSearchParams(location.search).get('card'));
+document.addEventListener('keydown', e => {  // the form's shortcuts (Alt+arrows, Ctrl+Enter) also work from here
+  if (e.altKey || e.ctrlKey || e.metaKey)
+    parent.document.dispatchEvent(new KeyboardEvent('keydown', {key: e.key, altKey: e.altKey, ctrlKey: e.ctrlKey, metaKey: e.metaKey}));
+});
+</script>
+</html>
