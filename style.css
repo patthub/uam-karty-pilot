@@ -14,15 +14,14 @@ h1 { font-size: 26px; line-height: 1.25; margin: 16px 0 12px; }
 h2 { font-size: 20px; margin: 40px 0 8px; }
 h3 { font-size: 16px; margin: 26px 0 6px; }
 li { margin: 5px 0; }
-.example { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; align-items: start; width: min(1240px, calc(100vw - 64px)); padding: 18px 0; border-top: 1px solid var(--line); }
+.example { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 28px; align-items: start; width: min(1360px, calc(100vw - 64px)); padding: 18px 0; border-top: 1px solid var(--line); }
 .example h3 { grid-column: 1 / -1; margin: 0 0 10px; }
-.scan iframe { display: block; width: 100%; height: 320px; border: 0; background: #000; }
+.scan iframe { display: block; width: 100%; height: 400px; border: 0; background: #000; }
 .scan p { font-size: 14px; color: var(--soft); margin: 6px 0; overflow-wrap: anywhere; }
 .example table { width: 100%; table-layout: fixed; }
 .example th:first-child { width: 28%; }
 .example tbody th { border-bottom-color: var(--line); vertical-align: top; font-weight: 400; color: var(--soft); }
 .example td, .example td:first-child { white-space: pre-line; overflow-wrap: anywhere; }
-.example .differs td { background: var(--mark); }
 .example td { padding-left: 8px; padding-right: 8px; }
 .example thead th + th { padding-left: 8px; }
 .scroll { overflow-x: auto; margin: 12px 0; }
@@ -57,6 +56,7 @@ button { font: inherit; font-size: 14px; padding: 4px 10px; border: 1px solid #8
 .record td, .record td:first-child { white-space: pre-line; overflow-wrap: anywhere; }
 .record td.differs { background: var(--mark); padding-left: 8px; }
 @media (max-width: 800px) {
+  .scan iframe { height: 320px; }
   .example { grid-template-columns: minmax(0, 1fr); width: auto; }
   .browser { display: block; height: auto; }
   .side { border-right: 0; }
