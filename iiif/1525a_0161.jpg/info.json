@@ -1,0 +1,1 @@
+{"@context": "http://iiif.io/api/image/3/context.json", "id": "https://patthub.github.io/uam-karty-pilot/iiif/1525a_0161.jpg", "type": "ImageService3", "protocol": "http://iiif.io/api/image", "profile": "level0", "width": 2530, "height": 827, "sizes": [{"width": 2530, "height": 827}]}
